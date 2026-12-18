@@ -45,9 +45,9 @@ How much of Plymouth's residential heating demand could potentially be met by cl
 
 ### [GB Electricity Demand Forecasting](https://github.com/kwakye02/gb-demand-forecasting)
 
-**Published forecasting system · Daily cloud automation in progress**
+**Published forecasting system · Live dashboard**
 
-An end-to-end machine learning system that predicts Great Britain's national electricity demand for each half-hour of the following day. It combines historical demand, weather forecasts and embedded renewable generation forecasts, and evaluates predictions against a seasonal-naive baseline and NESO/Elexon's published day-ahead forecasts.
+An end-to-end machine learning system that predicts Great Britain's national electricity demand for each half-hour of the following day. It combines historical demand, weather forecasts and embedded renewable generation forecasts, and evaluates predictions against a seasonal-naive baseline and NESO/Elexon's published day-ahead forecasts. Built a public **Dash/Plotly** dashboard that scores each forecast against actual demand and NESO's forecast, fed by the pipeline through **GitHub Pages**.
 
 **Out-of-sample results (mean absolute error; lower is better)**
 
@@ -63,11 +63,11 @@ The model reduced error by approximately **60–65%** against the seasonal-naive
 - Implemented model tracking and champion-model management with **MLflow**, plus replay tests covering UK daylight-saving clock changes.
 - Developed live prediction and scoring pipelines, with **AWS S3** and **GitHub Actions** for cloud data refresh and forecast workflows.
 
-**Current stage:** Model development, historical evaluation, live prediction code and cloud data refresh are implemented. Daily cloud forecasting and scheduling are being finalised; periodic retraining and a dashboard are planned.
+**Current stage:** The forecast runs automatically every morning (AWS EventBridge triggers a GitHub Actions pipeline) and publishes to a live dashboard. Periodic retraining is planned.
 
-**Methods and tools:** Python · pandas · CatBoost · Ridge Regression · MLflow · Time-Series Forecasting · AWS S3 · GitHub Actions
+**Methods and tools:** Python · pandas · CatBoost · Ridge Regression · MLflow · Time-Series Forecasting · Dash · Plotly · AWS S3 · GitHub Actions
 
-[Explore the forecasting project and run instructions](https://github.com/kwakye02/gb-demand-forecasting)
+[Live dashboard](https://gb-demand-forecast.plotly.app) · [Source code and run instructions](https://github.com/kwakye02/gb-demand-forecasting)
 
 ## Other projects
 
